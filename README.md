@@ -38,3 +38,32 @@ This is an independent community project. It is not made by or officially connec
 - Check that the Node and `pc-bridge.mjs` paths in the config are correct.
 - Keep `pc-bridge.mjs` and `pc-control.ps1` together in this folder.
 - Check Claude Desktop's MCP logs if the tools do not appear.
+
+### Windows Security blocks `pc-control.ps1`
+
+Some antivirus software may block this PowerShell helper because it captures the screen and sends mouse and keyboard input. The tools can appear in Claude even when the helper is blocked, so a screenshot or control call may still fail. Windows Security may report `HackTool:PowerShell/EmpireGetScreenshot.C`.
+
+Keep Windows Security enabled. Do not add a broad folder exclusion. You can submit the file to Microsoft for review as a possible false positive at [Microsoft Security Intelligence](https://www.microsoft.com/wdsi/filesubmission). SkyDive will remain blocked until your antivirus allows the helper.
+
+If you need PC control now, use [Windows-MCP](https://github.com/CursorTouch/Windows-MCP), an independent local MCP server. Its `--tools` option can limit Claude to the four controls used here. Install UV from its [official instructions](https://github.com/CursorTouch/Windows-MCP#-installation), then run `where.exe uvx` to find the full path to `uvx.exe`. In Claude Desktop's MCP config, replace the SkyDive server entry with this one, changing the example path to your own:
+
+```json
+{
+  "mcpServers": {
+    "windows-mcp": {
+      "command": "C:\\Users\\YOUR_NAME\\.local\\bin\\uvx.exe",
+      "args": [
+        "windows-mcp",
+        "serve",
+        "--tools",
+        "Screenshot,Click,Type,Scroll"
+      ],
+      "env": {
+        "ANONYMIZED_TELEMETRY": "false"
+      }
+    }
+  }
+}
+```
+
+Fully quit and reopen Claude Desktop, then start a new chat. Claude should list Screenshot, Click, Type, and Scroll (plus Windows-MCP's read-only `ControlStatus`). This workaround runs Windows-MCP instead of SkyDive; it does not remove the antivirus block on `pc-control.ps1`. Review Windows-MCP's [security notes](https://github.com/CursorTouch/Windows-MCP/blob/main/SECURITY.md) before using it. Both servers can control anything visible on your PC.
