@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skydive-for-claude": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\PATH\\TO\\SkyDive for Claude\\pc-bridge.mjs"]
+    }
+  }
+}
