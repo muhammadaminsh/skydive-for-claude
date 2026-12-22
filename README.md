@@ -6,6 +6,8 @@ Let Claude see and control your Windows PC with screenshots, clicks, scrolling, 
 
 [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) is a local MCP server for Claude Desktop. Follow its [official installation instructions](https://github.com/CursorTouch/Windows-MCP#-installation), then configure Claude with the tools you want to allow. For example, `Screenshot,Click,Type,Scroll` gives Claude screen and basic input control. Review Windows-MCP's [security notes](https://github.com/CursorTouch/Windows-MCP/blob/main/SECURITY.md): these tools can interact with anything visible on your PC.
 
+![Illustrative mockup of the orange control indicator](images/orange-control-mockup.svg)
+
 ## Optional orange control indicator
 
 Windows-MCP 0.9.1 uses a blue indicator and a larger notice by default. This repo includes a patch that makes the indicator orange, reduces the cursor graphic to 48 pixels, shows only `AI is controlling — press Esc or Backspace to cancel`, and lets Esc or Backspace return control to you.
