@@ -1,6 +1,6 @@
-# SkyDive for Claude
+# Hands for Claude
 
-Let Claude see and control your Windows PC using screenshots, clicks, scrolling, and typing.
+Let Claude see and control your Windows PC using screenshots, clicks, scrolling, and typing in free plan of cloude.
 
 ## Install
 
